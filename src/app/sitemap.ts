@@ -3,28 +3,27 @@ import { BLOG_POSTS } from '@/data/blog';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.tecindustries.in';
-  const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${baseUrl}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/products`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${baseUrl}/products/ppr`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/products/hdpe`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/products/electrofusion`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/products/valves`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/products/pipe-support`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/products/fusion-machine`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/industries`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/quality`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/dealer`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
-    { url: `${baseUrl}/case-studies`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${baseUrl}/resources`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${baseUrl}/resources/catalog`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${baseUrl}/resources/ppr-catalog`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/products/cooling-tower`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: baseUrl, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${baseUrl}/about`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/products`, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${baseUrl}/products/ppr`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/products/hdpe`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/products/electrofusion`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/products/valves`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/products/pipe-support`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/products/fusion-machine`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/industries`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/quality`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/contact`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/dealer`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/blog`, changeFrequency: 'weekly', priority: 0.6 },
+    { url: `${baseUrl}/case-studies`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/resources`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${baseUrl}/resources/catalog`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${baseUrl}/resources/ppr-catalog`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/products/cooling-tower`, changeFrequency: 'monthly', priority: 0.7 },
   ];
 
   const articleRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
