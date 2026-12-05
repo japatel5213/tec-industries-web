@@ -85,14 +85,13 @@ export default function HomePage() {
         <div className="container-xl relative z-10 flex min-h-[clamp(42rem,calc(100svh-var(--header-height)),51rem)] items-center py-16 lg:py-20">
           <div className="max-w-3xl pb-12 pt-8 lg:w-[57%] lg:pb-0">
             <p className="section-eyebrow text-[#55ca92]">TEC INDUSTRIES · VAPI, GUJARAT</p>
-            <h1 className="max-w-[9ch] font-[var(--font-display)] text-[clamp(3.2rem,13.4vw,9.2rem)] font-extrabold uppercase leading-[0.79] tracking-[-0.055em] text-white">
-              Built on<br />
-              <span className="text-[#55ca92]">Trust.</span><br />
-              Driven by<br />
-              <span className="text-white/90">Commitment.</span>
+            <h1 className="max-w-[12ch] font-[var(--font-display)] text-[clamp(3rem,9vw,7.2rem)] font-extrabold uppercase leading-[0.79] tracking-[-0.055em] text-white">
+              Industrial<br />
+              <span className="text-[#55ca92]">PPR pipes</span><br />
+              <span className="text-white/90">&amp; fittings.</span>
             </h1>
             <p className="mt-7 max-w-xl text-[1.02rem] leading-8 text-white/70 sm:text-[1.12rem]">
-              Industrial piping solutions for manufacturing plants and industrial projects—built around product families, technical review and an enquiry path that respects your project context.
+              Built on trust. Driven by commitment. TEC INDUSTRIES supplies industrial piping solutions for manufacturing plants and industrial projects across Gujarat and India.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact" className="btn-primary">Request a project quote <ArrowUpRight size={16} /></Link>

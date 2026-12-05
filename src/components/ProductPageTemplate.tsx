@@ -29,7 +29,7 @@ export default function ProductPageTemplate({ badge, name, tagline, description,
     '@type': 'Product',
     name,
     description,
-    image: `https://www.tecindustries.in${image}`,
+    image: new URL(image, 'https://www.tecindustries.in').href,
     brand: { '@type': 'Brand', name: 'TEC INDUSTRIES' },
     manufacturer: { '@type': 'Organization', name: 'TEC INDUSTRIES', url: 'https://www.tecindustries.in' },
   };
