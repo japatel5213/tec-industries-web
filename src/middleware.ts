@@ -1,38 +1,36 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { SESSION_COOKIE, isAuthBypassed, verifySessionToken } from '@/lib/dashboard-session';
 
-// Routes that require dashboard PIN authentication
-const PROTECTED_PATHS = ['/dashboard'];
+const PUBLIC_PATHS = ['/dashboard/login', '/api/admin/auth'];
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Check if this is a protected dashboard route
-  const isProtected = PROTECTED_PATHS.some((p) => pathname.startsWith(p));
-  if (!isProtected) return NextResponse.next();
-
-  // In development: skip PIN check to allow fast local iteration
-  if (process.env.NODE_ENV !== 'production') return NextResponse.next();
-
-  // Check for valid session cookie
-  const sessionCookie = request.cookies.get('tec-dashboard-session');
-  const dashboardPin = process.env.DASHBOARD_PIN;
-
-  if (!dashboardPin) {
-    // No PIN configured → allow access (dev/unconfigured state)
-    return NextResponse.next();
+  if (PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
+    return withNoIndex(NextResponse.next());
   }
 
-  if (sessionCookie?.value === `authenticated-${dashboardPin}`) {
-    // Valid session — allow through
-    return NextResponse.next();
+  if (isAuthBypassed()) return withNoIndex(NextResponse.next());
+
+  // Fails closed: with no DASHBOARD_PIN configured, verifySessionToken always returns false.
+  const authenticated = await verifySessionToken(request.cookies.get(SESSION_COOKIE)?.value);
+  if (authenticated) return withNoIndex(NextResponse.next());
+
+  if (pathname.startsWith('/api/')) {
+    return withNoIndex(NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 }));
   }
 
-  // Not authenticated — redirect to PIN login page
   const loginUrl = new URL('/dashboard/login', request.url);
   loginUrl.searchParams.set('redirect', pathname);
-  return NextResponse.redirect(loginUrl);
+  return withNoIndex(NextResponse.redirect(loginUrl));
+}
+
+function withNoIndex(response: NextResponse) {
+  response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  response.headers.set('Cache-Control', 'no-store');
+  return response;
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*'],
+  matcher: ['/dashboard/:path*', '/api/admin/:path*'],
 };

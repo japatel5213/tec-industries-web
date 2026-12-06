@@ -1,42 +1,62 @@
 import { NextRequest, NextResponse } from 'next/server';
+import {
+  SESSION_COOKIE,
+  SESSION_TTL_SECONDS,
+  createSessionToken,
+  isDashboardConfigured,
+  verifyPin,
+} from '@/lib/dashboard-session';
+import { getClientIp, rateLimit } from '@/lib/rate-limit';
 
 export async function POST(request: NextRequest) {
-  try {
-    const { pin } = await request.json();
-    const dashboardPin = process.env.DASHBOARD_PIN;
-
-    if (!dashboardPin) {
-      // No PIN set → open access (misconfigured, but don't crash)
-      const res = NextResponse.json({ success: true });
-      return res;
-    }
-
-    if (!pin || pin.trim() !== dashboardPin.trim()) {
-      return NextResponse.json({ success: false, error: 'Invalid PIN' }, { status: 401 });
-    }
-
-    // Set a secure HTTP-only session cookie valid for 8 hours
-    const response = NextResponse.json({ success: true });
-    response.cookies.set('tec-dashboard-session', `authenticated-${dashboardPin}`, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      maxAge: 60 * 60 * 8, // 8 hours
-      path: '/',
-    });
-
-    return response;
-  } catch (err: any) {
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 });
+  if (!isDashboardConfigured()) {
+    return NextResponse.json(
+      { success: false, error: 'Dashboard access is not configured.' },
+      { status: 503 }
+    );
   }
-}
 
-export async function DELETE(request: NextRequest) {
-  // Logout — clear the session cookie
+  const limit = rateLimit(`dashboard-login:${getClientIp(request)}`, 5, 15 * 60 * 1000);
+  if (!limit.ok) {
+    return NextResponse.json(
+      { success: false, error: 'Too many attempts. Try again later.' },
+      { status: 429, headers: { 'Retry-After': String(limit.retryAfter) } }
+    );
+  }
+
+  let pin: unknown;
+  try {
+    ({ pin } = await request.json());
+  } catch {
+    return NextResponse.json({ success: false, error: 'Invalid request.' }, { status: 400 });
+  }
+
+  if (!(await verifyPin(pin))) {
+    return NextResponse.json({ success: false, error: 'Invalid PIN' }, { status: 401 });
+  }
+
+  const token = await createSessionToken();
+  if (!token) {
+    return NextResponse.json({ success: false, error: 'Dashboard access is not configured.' }, { status: 503 });
+  }
+
   const response = NextResponse.json({ success: true });
-  response.cookies.set('tec-dashboard-session', '', {
+  response.cookies.set(SESSION_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
+    sameSite: 'strict',
+    maxAge: SESSION_TTL_SECONDS,
+    path: '/',
+  });
+  return response;
+}
+
+export async function DELETE() {
+  const response = NextResponse.json({ success: true });
+  response.cookies.set(SESSION_COOKIE, '', {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'strict',
     maxAge: 0,
     path: '/',
   });
