@@ -1,27 +1,27 @@
 import type { Metadata } from 'next';
-import { Poppins, Open_Sans, JetBrains_Mono } from 'next/font/google';
+import { Barlow_Condensed, Manrope, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import PublicShell from '@/components/PublicShell';
 import DeferredEngagementIntegrations from '@/components/DeferredEngagementIntegrations';
 
-const poppins = Poppins({
+const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
-  variable: '--font-poppins',
+  weight: ['500', '600', '700', '800', '900'],
+  variable: '--font-barlow-condensed',
   display: 'swap',
 });
 
-const openSans = Open_Sans({
+const manrope = Manrope({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-opensans',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-manrope',
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
-  variable: '--font-jetbrains',
+  variable: '--font-ibm-plex-mono',
   display: 'swap',
 });
 
@@ -48,7 +48,7 @@ const orgSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${openSans.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${barlowCondensed.variable} ${manrope.variable} ${ibmPlexMono.variable} bg-background`}>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
       </head>

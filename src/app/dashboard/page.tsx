@@ -428,24 +428,7 @@ export default function Dashboard() {
 
   const handleConfigSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
-    try {
-      const res = await fetch('/api/admin/config', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(config)
-      });
-      const data = await res.json();
-      if (data.success) {
-        showToast('System configuration saved successfully!', 'success');
-      } else {
-        showToast(`Error saving config: ${data.error}`, 'error');
-      }
-    } catch (err: any) {
-      showToast(`Request failed: ${err.message}`, 'error');
-    } finally {
-      setLoading(false);
-    }
+    showToast('Secrets are read-only here. Update them in Vercel → Project Settings → Environment Variables.', 'info');
   };
 
   const handleOutboundTest = async (e: React.FormEvent) => {

@@ -33,7 +33,10 @@ function LoginForm() {
       const data = await res.json();
 
       if (data.success) {
-        router.push(redirect);
+        router.push(redirect.startsWith('/dashboard') ? redirect : '/dashboard');
+      } else if (res.status === 429 || res.status === 503) {
+        setError(data.error || 'Login is unavailable right now.');
+        setPin('');
       } else {
         setAttempts((a) => a + 1);
         setError('Incorrect PIN. Please try again.');
